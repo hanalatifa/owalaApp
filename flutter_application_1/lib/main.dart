@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_1/utils/consts.dart';
+import 'package:flutter_application_1/views/auth/login_screen.dart';
+
+
+void main() {
+  runApp(OwalaApp());
+}
+
+
+class OwalaApp extends StatefulWidget {
+  const OwalaApp({super.key});
+
+  @override
+  State<OwalaApp> createState() => _OwalaAppState();
+}
+
+class _OwalaAppState extends State<OwalaApp> {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Owala App",
+      theme: ThemeData(
+        fontFamily: 'Plus Jakarta Sans',
+        visualDensity: VisualDensity.adaptivePlatformDensity, // mengatur kepadatan disetiap platform
+        textTheme: TextTheme(
+          bodyMedium: TextStyle(
+            color: textColor
+          ),
+          bodySmall: TextStyle(
+            color: textColor
+          ),
+        ),
+        scaffoldBackgroundColor: Colors.white
+      ),
+      // initialRoute: untuk mendefinisikan kelas apa yang
+      // saat aplikasi dijalankan
+      initialRoute: '/login',
+      routes: {
+        '/onboarding' : (context) => LoginScreen(),
+        '/login' : (context) => LoginScreen(),
+      },
+    );
+  }
+}
